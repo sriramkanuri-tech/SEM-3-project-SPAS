@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPAS | Smart Parking Allocation System</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Smart Parking Allocation System (SPAS)</h1>
+      <p>
+        An AI-based project for Computational Foundations for Artificial Intelligence that applies
+        problem formulation, search, constraint satisfaction, utility-based reasoning, uncertainty-aware design,
+        and explainable outputs to parking slot allocation.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#overview" class="btn">Explore Project</a>
+        <a href="https://github.com/TAditya007/SEM-3-project-SPAS" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View Repository</a>
+        <a href="https://github.com/TAditya007/SEM-3-project-SPAS/blob/main/SPAS/README.md" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View README</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#slots">Parking Model</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#co-mapping">CO Mapping</a></li>
+        <li><a href="#gui">GUI</a></li>
+        <li><a href="#workflow">Pipeline</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#preview">Preview</a></li>
+        <li><a href="#outputs">Outputs</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="overview" class="section">
+      <h2>Project overview</h2>
+      <p>
+        Smart Parking Allocation System (SPAS) is designed to allocate parking slots to vehicles using AI reasoning
+        instead of manual assignment. The project follows a structured academic workflow and adapts the required
+        AI pipeline to a practical parking-domain implementation.
+      </p>
+      <p>
+        The final system focuses on predefined parking slots, constraint validation, category-based allocation,
+        modular implementation, and explainable outputs for academic submission. All CO1 to CO6 are covered through
+        parking-domain implementation, with strongest coverage in formulation, CSP-based allocation, and integrated pipeline execution.
+      </p>
+    </section>
+
+    <section id="abstract" class="section">
+      <h2>Abstract</h2>
+      <p>
+        SPAS models parking allocation as an Artificial Intelligence problem in which vehicles must be assigned to
+        valid parking slots according to size compatibility, category restrictions, slot availability, and parking rules.
+        The project combines problem representation, candidate exploration, CSP-based validation, utility-based decision
+        support, and integrated reasoning into one complete workflow.
+      </p>
+      <p>
+        The implementation is designed for professional academic presentation through a GUI interface, modular Python
+        code structure, clean outputs, and a GitHub Pages project showcase.
+      </p>
+    </section>
+
+    <section id="problem" class="section">
+      <h2>Problem statement</h2>
+      <p>
+        Vehicles entering a parking area must be assigned to valid slots while satisfying conditions such as
+        size compatibility, slot availability, reserved access, EV charging support, and category-specific rules.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Inputs</h3>
+          <ul>
+            <li>Vehicle number</li>
+            <li>Owner name</li>
+            <li>Phone number</li>
+            <li>Vehicle type</li>
+            <li>Special category</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Processing</h3>
+          <ul>
+            <li>Vehicle type to size mapping</li>
+            <li>Category detection</li>
+            <li>Constraint checking</li>
+            <li>Slot search and assignment</li>
+            <li>Reasoning trace generation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Outputs</h3>
+          <ul>
+            <li>Assigned slot</li>
+            <li>Allocation table</li>
+            <li>Constraint proof</li>
+            <li>Trace summary</li>
+            <li>Final integrated output</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="slots" class="section">
+      <h2>Predefined parking model</h2>
+      <p>
+        The system uses fixed slot groups instead of manual slot creation, which improves consistency and makes the
+        parking environment realistic for implementation and demonstration.
+      </p>
+
+      <div class="tags">
+        <span class="tag">A1-A100 VIP</span>
+        <span class="tag">B1-B200 Reservable</span>
+        <span class="tag">C1-C300 General</span>
+        <span class="tag">E1-E50 EV</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Slot Group</th>
+              <th>Purpose</th>
+              <th>Size Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A1-A100</td>
+              <td>VIP</td>
+              <td>All large</td>
+            </tr>
+            <tr>
+              <td>B1-B200</td>
+              <td>Reservable</td>
+              <td>All large</td>
+            </tr>
+            <tr>
+              <td>C1-C100</td>
+              <td>General</td>
+              <td>Small</td>
+            </tr>
+            <tr>
+              <td>C101-C200</td>
+              <td>General</td>
+              <td>Medium</td>
+            </tr>
+            <tr>
+              <td>C201-C300</td>
+              <td>General</td>
+              <td>Large</td>
+            </tr>
+            <tr>
+              <td>E1-E50</td>
+              <td>EV</td>
+              <td>All large with charger</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modules" class="section">
+      <h2>Modules covered</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Core entity modules</h3>
+          <ul>
+            <li><strong>vehicle.py</strong> defines vehicle properties</li>
+            <li><strong>slot.py</strong> defines parking slot properties</li>
+            <li><strong>parking.py</strong> manages parking structure and slot groups</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Allocation modules</h3>
+          <ul>
+            <li><strong>constraints.py</strong> checks allocation validity</li>
+            <li><strong>solver.py</strong> handles slot solving logic</li>
+            <li><strong>decision.py</strong> supports best-slot selection</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Support modules</h3>
+          <ul>
+            <li><strong>summary.py</strong> prepares result summaries</li>
+            <li><strong>utils.py</strong> contains helper functions</li>
+            <li><strong>visualization.py</strong> supports output presentation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Execution modules</h3>
+          <ul>
+            <li><strong>gui.py</strong> provides user interaction</li>
+            <li><strong>main.py</strong> runs the main project flow</li>
+            <li><strong>pipeline.py</strong> integrates the complete workflow</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="co-mapping" class="section">
+      <h2>CO1 to CO6 mapping</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>CO</th>
+              <th>Academic expectation</th>
+              <th>SPAS implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CO1</td>
+              <td>Problem formulation and representation</td>
+              <td>Parking entities, PEAS, slots, vehicles, and constraints</td>
+            </tr>
+            <tr>
+              <td>CO2</td>
+              <td>Search and heuristic analysis</td>
+              <td>Candidate slot generation and allocation exploration</td>
+            </tr>
+            <tr>
+              <td>CO3</td>
+              <td>CSP modeling and constraint solving</td>
+              <td>Valid slot assignment with compatibility checks</td>
+            </tr>
+            <tr>
+              <td>CO4</td>
+              <td>Utility-based decision making</td>
+              <td>Best valid slot selection logic</td>
+            </tr>
+            <tr>
+              <td>CO5</td>
+              <td>Reasoning under uncertainty</td>
+              <td>Lightweight availability prediction and belief update support</td>
+            </tr>
+            <tr>
+              <td>CO6</td>
+              <td>Integrated explainable AI pipeline</td>
+              <td>Combined workflow with traces, outputs, and final reasoning flow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="gui" class="section">
+      <h2>GUI design</h2>
+      <p>
+        The GUI is designed for final submission with simple interaction and clean input validation. Vehicle number is
+        uppercase alphanumeric, owner name is limited to letters and spaces, and phone number is restricted to exactly
+        10 digits.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Vehicle entry</h3>
+          <ul>
+            <li>Vehicle number</li>
+            <li>Owner name</li>
+            <li>Phone number</li>
+            <li>Vehicle type</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Category logic</h3>
+          <ul>
+            <li>VIP checkbox</li>
+            <li>Reservable checkbox</li>
+            <li>EV checkbox</li>
+            <li>No selection = General</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Allocation actions</h3>
+          <ul>
+            <li>Assign slot</li>
+            <li>Display under list</li>
+            <li>Delete selected entry</li>
+            <li>Free slot after deletion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section">
+      <h2>Integrated pipeline</h2>
+      <p>
+        SPAS follows a six-stage academic workflow for problem formulation, search, CSP, utility reasoning,
+        uncertainty handling, and integrated explainable output generation.
+      </p>
+
+      <div class="pipeline">
+        <div class="step">CO1<br><span>Formulation</span></div>
+        <div class="step">CO2<br><span>Search</span></div>
+        <div class="step">CO3<br><span>CSP</span></div>
+        <div class="step">CO4<br><span>Utility</span></div>
+        <div class="step">CO5<br><span>Uncertainty</span></div>
+        <div class="step">CO6<br><span>Pipeline</span></div>
+      </div>
+    </section>
+
+    <section id="commands" class="section">
+      <h2>Repository and commands</h2>
+      <p>
+        <strong>Repository:</strong>
+        <a href="https://github.com/TAditya007/SEM-3-project-SPAS" target="_blank" rel="noopener noreferrer">
+          https://github.com/TAditya007/SEM-3-project-SPAS
+        </a>
+      </p>
+    
+      <p>
+        <strong>README File:</strong>
+        <a href="https://github.com/TAditya007/SEM-3-project-SPAS/blob/main/SPAS/README.md" target="_blank" rel="noopener noreferrer">
+          View README.md
+        </a>
+      </p>
+    
+      <div class="code-block">
+    cd SPAS
+    pip install -r requirements.txt
+    python gui.py
+    python main.py
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <h2>GUI preview</h2>
+      <p>
+        The following screenshot shows the GUI-based parking allocation interface used for vehicle entry,
+        category selection, and parking slot assignment.
+      </p>
+      <img src="assets/images/spas-gui.png" alt="SPAS GUI Screenshot" class="preview-image" />
+    </section>
+
+    <section id="outputs" class="section">
+      <h2>Expected outputs</h2>
+      <ul>
+        <li>Allocated vehicle list from GUI</li>
+        <li>Constraint validation output</li>
+        <li>Reasoning trace file</li>
+        <li>Utility comparison output</li>
+        <li>Uncertainty update output</li>
+        <li>Integrated summary report</li>
+      </ul>
+      <p>
+        The final presentation should highlight explainable reasoning, valid allocation logic, and clean result outputs.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Smart Parking Allocation System (SPAS) | CFAI Term 3 Project | KL University</p>
+      <button id="topBtn" class="top-btn">Back to Top</button>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
